@@ -1,0 +1,4 @@
+Version = "2026-12-29r00"
+Authors = ["xantu"]
+Name = "Prometheus Exporter"
+Description = "Exposes Nicotine+ transfer, peer, statistics and profile metrics in Prometheus format on http://127.0.0.1:9469/metrics."
