@@ -27,6 +27,21 @@ Disable and re-enable the plugin after changing `host` or `port`.
 - `/metrics`: Prometheus text format
 - `/health`: returns `ok`
 
+## Prometheus config
+
+```yaml
+scrape_configs:
+  - job_name: nicotine
+    static_configs:
+      - targets: ["127.0.0.1:9469"]
+```
+
+## Grafana dashboard
+
+Import [`grafana/nicotine-plus.json`](grafana/nicotine-plus.json) into Grafana.
+
+![Grafana dashboard](grafana/grafana.png)
+
 ## Metrics
 
 | Metric | Labels | Description |
@@ -83,18 +98,3 @@ because every file creates its own series.
 File labels are `direction`, `user`, `status` and `file`. Join with the peer metrics on `direction` and `user` to get the peer's
 IP address and country. When a queued file starts transferring, its `status`
 label changes, so a new series starts.
-
-## Prometheus config
-
-```yaml
-scrape_configs:
-  - job_name: nicotine
-    static_configs:
-      - targets: ["127.0.0.1:9469"]
-```
-
-## Grafana dashboard
-
-Import [`grafana/nicotine-plus.json`](grafana/nicotine-plus.json) into Grafana.
-
-![Grafana dashboard](grafana/grafana.png)
