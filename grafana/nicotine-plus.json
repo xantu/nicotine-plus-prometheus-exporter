@@ -1369,7 +1369,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum without (job) (nicotine_peer_speed_bytes_per_second{instance=~\"$instance\",direction=~\"$direction\"})",
+          "expr": "sum by (instance, direction, user) (nicotine_peer_speed_bytes_per_second{instance=~\"$instance\",direction=~\"$direction\"}) * on (instance, direction, user) group_left (ip, port, country) group by (instance, direction, user, ip, port, country) (nicotine_peer_remaining_bytes{instance=~\"$instance\",direction=~\"$direction\"} @ ${__to:date:seconds})",
           "legendFormat": "__auto",
           "refId": "A",
           "instant": false,
@@ -1432,6 +1432,10 @@
             "A": {
               "stat": "lastNotNull"
             }
+          },
+          "filter": {
+            "id": "byRefId",
+            "options": "A"
           }
         },
         {
